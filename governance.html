@@ -15,9 +15,9 @@ html input::placeholder,html textarea::placeholder{color:#64748B;opacity:1}</sty
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#1A1A1A">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <meta name="description" content="Board and oversight work that keeps the wins in place as the organization grows.">
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
     :root {
       --charcoal: #1a1a1a;
       --muted: #5a5a5a;
@@ -26,7 +26,7 @@ html input::placeholder,html textarea::placeholder{color:#64748B;opacity:1}</sty
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: Inter, system-ui, sans-serif;
       color: var(--charcoal);
       background: #fff;
       line-height: 1.6;
@@ -36,7 +36,7 @@ html input::placeholder,html textarea::placeholder{color:#64748B;opacity:1}</sty
       font-weight: 700;
       letter-spacing: -0.02em;
     }
-    header {
+    header:not(.jn-header) {
       max-width: 1100px;
       margin: 0 auto;
       padding: 24px 28px;
@@ -64,9 +64,11 @@ html input::placeholder,html textarea::placeholder{color:#64748B;opacity:1}</sty
       letter-spacing: -0.02em;
     }
     .back {
+      display: block;
       font-size: 14px;
       color: var(--muted);
       text-decoration: none;
+      margin-bottom: 16px;
     }
     .back:hover { color: var(--charcoal); }
     main { max-width: 860px; margin: 0 auto; padding: 48px 28px 64px; }
@@ -187,10 +189,6 @@ html input::placeholder,html textarea::placeholder{color:#64748B;opacity:1}</sty
     @media (max-width: 520px) {
       .btn-secondary { margin-left: 0; margin-top: 10px; display: block; }
     }
-    footer {
-      border-top: 1px solid var(--border);
-      margin-top: 24px;
-    }
     .footer-inner {
       max-width: 860px;
       margin: 0 auto;
@@ -216,6 +214,30 @@ html input::placeholder,html textarea::placeholder{color:#64748B;opacity:1}</sty
     .steps { list-style: none; counter-reset: s; display: grid; gap: 14px; margin-top: 18px; }
     .steps li { counter-increment: s; position: relative; padding-left: 40px; color: var(--muted); }
     .steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; background: var(--charcoal); color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+    header.jn-header{position:relative;display:block;max-width:none;margin:0;padding:0;background:#fff;border-bottom:1px solid #E2E8F0;z-index:40}
+    header.jn-header *,header.jn-header *::before,header.jn-header *::after{box-sizing:border-box}
+    .jn-header__in{max-width:64rem;margin:0 auto;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .jn-brand{display:flex;align-items:center;gap:.75rem;color:#1A1A1A;text-decoration:none;flex:none}
+    .jn-brand img{display:block;width:40px;height:auto}
+    .jn-brand span{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.5rem;line-height:2rem;letter-spacing:-.025em}
+    .jn-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -10px 0 0;padding:0;border:0;border-radius:.5rem;background:none;color:#64748B;cursor:pointer}
+    .jn-menu-btn svg{width:24px;height:24px;display:block}
+    .jn-menu-btn .jn-x{display:none}
+    .jn-menu-btn[aria-expanded="true"] .jn-x{display:block}
+    .jn-menu-btn[aria-expanded="true"] .jn-bars{display:none}
+    .jn-menu{position:absolute;right:1.5rem;top:100%;margin-top:.5rem;width:18rem;max-width:calc(100vw - 3rem);padding:.5rem;background:#fff;border:1px solid #E2E8F0;border-radius:.75rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);z-index:50}
+    .jn-menu[hidden]{display:none}
+    .jn-menu:not([hidden]){display:flex;flex-direction:column;gap:2px}
+    .jn-menu a{display:flex;align-items:center;min-height:48px;padding:0 .5rem;border-radius:.5rem;color:#1A1A1A;text-decoration:none;font-size:1rem;line-height:1.5}
+    .jn-menu a:hover{background:#F8FAFC}
+    .jn-menu a[aria-current]{text-decoration:underline;text-decoration-color:#C45C26;text-decoration-thickness:2px;text-underline-offset:6px}
+    body > footer.jn-foot{background-color:#1A1A1A;color:#F0E6D3;border-top:0!important}
+    body > footer.jn-foot > div{color:#F0E6D3!important}
+    body > footer.jn-foot .display{color:#fff!important}
+    body > footer.jn-foot .display + div{color:rgba(240,230,211,.8)!important}
+    body > footer.jn-foot a,body > footer.jn-foot a:visited{color:inherit}
+    body > footer.jn-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+    body > footer.jn-foot :focus-visible{outline:2px solid #F0E6D3;outline-offset:2px}
   </style>
   <link rel="canonical" href="https://juntonova.com/governance">
   <meta property="og:type" content="website">
@@ -236,15 +258,48 @@ html input::placeholder,html textarea::placeholder{color:#64748B;opacity:1}</sty
 <body>
 <a class="jn-skip" href="#main">Skip to main content</a>
 <div style="background:#1A1A1A;color:#fff;font-size:11px;letter-spacing:.08em;text-align:center;padding:6px 12px">STAGING</div>
-  <header>
-    <a href="/" class="logo">
-      <img src="jn-header.png" alt="Junto Nova" width="40" height="46" />
-      <span>JUNTO NOVA</span>
-    </a>
-    <a href="/#services" class="back">← Back to services</a>
-  </header>
+<header class="jn-header">
+<div class="jn-header__in">
+<a class="jn-brand" href="/"><img src="jn-header.png" alt="Junto Nova" width="40" height="46"><span>JUNTO NOVA</span></a>
+<button type="button" id="jn-menu-btn" class="jn-menu-btn" aria-expanded="false" aria-controls="jn-menu" aria-label="Open menu">
+<svg class="jn-bars" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="jn-x" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+</div>
+<nav id="jn-menu" class="jn-menu" aria-label="Primary" hidden>
+<a href="/#about">About Us</a>
+<a href="/#costs">The Bottom Line</a>
+<a href="/#services">Our Services</a>
+<a href="/issues">Issues</a>
+<a href="/ventures">Ventures</a>
+<a href="https://juntonova.com/portal">Client login</a>
+<a href="/project">Let's work together</a>
+</nav>
+</header>
+<script>
+(function(){
+var b=document.getElementById('jn-menu-btn'),m=document.getElementById('jn-menu');
+if(!b||!m)return;
+function set(o,f){b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');m.hidden=!o;if(!o&&f)b.focus()}
+function open(){return b.getAttribute('aria-expanded')==='true'}
+b.addEventListener('click',function(){set(!open(),false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&open())set(false,true)});
+document.addEventListener('click',function(e){if(open()&&!m.contains(e.target)&&!b.contains(e.target))set(false,false)});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false,true)});
+m.addEventListener('focusout',function(e){if(open()&&e.relatedTarget&&!m.contains(e.relatedTarget)&&e.relatedTarget!==b)set(false,false)});
+function mark(){
+  var p=location.pathname.replace(/\/$/,'')||'/',h=location.hash||(p==='/'?'#about':'');
+  m.querySelectorAll('a').forEach(function(a){
+    var u=new URL(a.getAttribute('href'),location.origin),ap=u.pathname.replace(/\/$/,'')||'/',on=ap===p&&(ap!=='/'||u.hash===h);
+    if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+}
+mark();window.addEventListener('hashchange',mark);
+})();
+</script>
 
   <main id="main">
+    <a href="/#services" class="back">← Back to services</a>
     <div class="eyebrow">Service 05</div>
     <h1 class="display">Governance</h1>
     <p class="lede">Board and oversight work that keeps the wins in place as the organization grows.</p>
@@ -276,7 +331,7 @@ html input::placeholder,html textarea::placeholder{color:#64748B;opacity:1}</sty
       <ol class="steps">
         <li>We look at how decisions get made today.</li>
         <li>We set a simple rhythm for the board and the numbers the board watches.</li>
-        <li>We stay on as long as you want us.</li>
+        <li>We stay on for as long as your board needs the help.</li>
       </ol>
     </section>
 
