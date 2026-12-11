@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<style>.jn-skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#1A1A1A;color:#fff;padding:.75rem 1rem;border-radius:.5rem;font:500 .875rem/1 Inter,system-ui,sans-serif;text-decoration:none}
+.jn-skip:focus{left:.75rem;top:.75rem;outline:2px solid #C45C26;outline-offset:2px}</style>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>:focus-visible{outline:2px solid #1A1A1A;outline-offset:2px}
+html input::placeholder,html textarea::placeholder{color:#64748B;opacity:1}</style>
+  <title>AI and automation · Junto Nova</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1A1A1A">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta name="description" content="Help putting today's AI tools to work so your team spends less time on busy work.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+    :root {
+      --charcoal: #1a1a1a;
+      --muted: #5a5a5a;
+      --light: #f7f7f5;
+      --border: #e5e5e0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--charcoal);
+      background: #fff;
+      line-height: 1.6;
+    }
+    .display {
+      font-family: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    header:not(.jn-header) {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--charcoal);
+    }
+    .logo img {
+      width: 40px;
+      height: 46px;
+      display: block;
+    }
+    .logo span {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .back {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 16px;
+    }
+    .back:hover { color: var(--charcoal); }
+    main { max-width: 860px; margin: 0 auto; padding: 48px 28px 64px; }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .lede {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 40px;
+    }
+    section { margin-bottom: 52px; }
+    h2 { font-size: 1.5rem; margin-bottom: 14px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 8px; }
+    p { margin-bottom: 14px; color: var(--muted); }
+    p strong { color: var(--charcoal); }
+    .four-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 22px;
+    }
+    @media (max-width: 640px) {
+      .four-grid { grid-template-columns: 1fr; }
+    }
+    .four-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .four-item .num {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .four-item h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .four-item p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+    .menu {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .menu-item {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item.featured { background: var(--light); }
+    .menu-item h4 { font-size: 1.05rem; margin-bottom: 4px; }
+    .menu-item p { font-size: 14px; margin-bottom: 0; max-width: 520px; }
+    .menu-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .menu-item.featured .menu-tag {
+      background: var(--charcoal);
+      color: #fff;
+      border-color: var(--charcoal);
+    }
+    .case {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+    .case h3 { margin-top: 0; }
+    .cta {
+      text-align: center;
+      padding: 44px 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .cta p { max-width: 460px; margin: 0 auto 22px; }
+    .btn {
+      display: inline-block;
+      background: var(--charcoal);
+      color: #fff;
+      padding: 13px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--charcoal);
+      border: 1.5px solid var(--charcoal);
+      margin-left: 10px;
+    }
+    @media (max-width: 520px) {
+      .btn-secondary { margin-left: 0; margin-top: 10px; display: block; }
+    }
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 28px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--charcoal); }
+    .steps { list-style: none; counter-reset: s; display: grid; gap: 14px; margin-top: 18px; }
+    .steps li { counter-increment: s; position: relative; padding-left: 40px; color: var(--muted); }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; background: var(--charcoal); color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+    header.jn-header{position:relative;display:block;max-width:none;margin:0;padding:0;background:#fff;border-bottom:1px solid #E2E8F0;z-index:40}
+    header.jn-header *,header.jn-header *::before,header.jn-header *::after{box-sizing:border-box}
+    .jn-header__in{max-width:64rem;margin:0 auto;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .jn-brand{display:flex;align-items:center;gap:.75rem;color:#1A1A1A;text-decoration:none;flex:none}
+    .jn-brand img{display:block;width:40px;height:auto}
+    .jn-brand span{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.5rem;line-height:2rem;letter-spacing:-.025em}
+    .jn-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -10px 0 0;padding:0;border:0;border-radius:.5rem;background:none;color:#64748B;cursor:pointer}
+    .jn-menu-btn svg{width:24px;height:24px;display:block}
+    .jn-menu-btn .jn-x{display:none}
+    .jn-menu-btn[aria-expanded="true"] .jn-x{display:block}
+    .jn-menu-btn[aria-expanded="true"] .jn-bars{display:none}
+    .jn-menu{position:absolute;right:1.5rem;top:100%;margin-top:.5rem;width:18rem;max-width:calc(100vw - 3rem);padding:.5rem;background:#fff;border:1px solid #E2E8F0;border-radius:.75rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);z-index:50}
+    .jn-menu[hidden]{display:none}
+    .jn-menu:not([hidden]){display:flex;flex-direction:column;gap:2px}
+    .jn-menu a{display:flex;align-items:center;min-height:48px;padding:0 .5rem;border-radius:.5rem;color:#1A1A1A;text-decoration:none;font-size:1rem;line-height:1.5}
+    .jn-menu a:hover{background:#F8FAFC}
+    .jn-menu a[aria-current]{text-decoration:underline;text-decoration-color:#C45C26;text-decoration-thickness:2px;text-underline-offset:6px}
+    body > footer.jn-foot{background-color:#1A1A1A;color:#F0E6D3;border-top:0!important}
+    body > footer.jn-foot > div{color:#F0E6D3!important}
+    body > footer.jn-foot .display{color:#fff!important}
+    body > footer.jn-foot .display + div{color:rgba(240,230,211,.8)!important}
+    body > footer.jn-foot a,body > footer.jn-foot a:visited{color:inherit}
+    body > footer.jn-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+    body > footer.jn-foot :focus-visible{outline:2px solid #F0E6D3;outline-offset:2px}
+  </style>
+  <link rel="canonical" href="https://juntonova.com/automation">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Junto Nova">
+  <meta property="og:title" content="AI and automation · Junto Nova">
+  <meta property="og:description" content="Help putting today's AI tools to work so your team spends less time on busy work.">
+  <meta property="og:url" content="https://juntonova.com/automation">
+  <meta property="og:image" content="https://juntonova.com/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Junto Nova. A stake in the dream.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI and automation · Junto Nova">
+  <meta name="twitter:description" content="Help putting today's AI tools to work so your team spends less time on busy work.">
+  <meta name="twitter:image" content="https://juntonova.com/og-default.png">
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<a class="jn-skip" href="#main">Skip to main content</a>
+<div style="background:#1A1A1A;color:#fff;font-size:11px;letter-spacing:.08em;text-align:center;padding:6px 12px">STAGING</div>
+<header class="jn-header">
+<div class="jn-header__in">
+<a class="jn-brand" href="/"><img src="jn-header.png" alt="Junto Nova" width="40" height="46"><span>JUNTO NOVA</span></a>
+<button type="button" id="jn-menu-btn" class="jn-menu-btn" aria-expanded="false" aria-controls="jn-menu" aria-label="Open menu">
+<svg class="jn-bars" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="jn-x" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+</div>
+<nav id="jn-menu" class="jn-menu" aria-label="Primary" hidden>
+<a href="/#about">About Us</a>
+<a href="/#costs">The Bottom Line</a>
+<a href="/#services">Our Services</a>
+<a href="/issues">Issues</a>
+<a href="/ventures">Ventures</a>
+<a href="https://juntonova.com/portal">Client login</a>
+<a href="/project">Let's work together</a>
+</nav>
+</header>
+<script>
+(function(){
+var b=document.getElementById('jn-menu-btn'),m=document.getElementById('jn-menu');
+if(!b||!m)return;
+function set(o,f){b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');m.hidden=!o;if(!o&&f)b.focus()}
+function open(){return b.getAttribute('aria-expanded')==='true'}
+b.addEventListener('click',function(){set(!open(),false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&open())set(false,true)});
+document.addEventListener('click',function(e){if(open()&&!m.contains(e.target)&&!b.contains(e.target))set(false,false)});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false,true)});
+m.addEventListener('focusout',function(e){if(open()&&e.relatedTarget&&!m.contains(e.relatedTarget)&&e.relatedTarget!==b)set(false,false)});
+function mark(){
+  var p=location.pathname.replace(/\/$/,'')||'/',h=location.hash||(p==='/'?'#about':'');
+  m.querySelectorAll('a').forEach(function(a){
+    var u=new URL(a.getAttribute('href'),location.origin),ap=u.pathname.replace(/\/$/,'')||'/',on=ap===p&&(ap!=='/'||u.hash===h);
+    if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+}
+mark();window.addEventListener('hashchange',mark);
+})();
+</script>
+
+  <main id="main">
+    <a href="/#services" class="back">← Back to services</a>
+    <div class="eyebrow">Service 06</div>
+    <h1 class="display">AI and automation</h1>
+    <p class="lede">Help putting today's AI tools to work so your team spends less time on busy work.</p>
+
+    <section>
+      <h2 class="display">What you walk away with</h2>
+      <div class="four-grid">
+        <div class="four-item">
+          <h4>A map of the busy work</h4>
+          <p>The tasks that eat your team's week, and which ones today's tools can take on.</p>
+        </div>
+        <div class="four-item">
+          <h4>The right tools</h4>
+          <p>Picks from the AI tools you can buy today, matched to how your team works.</p>
+        </div>
+        <div class="four-item">
+          <h4>Working setups</h4>
+          <p>Tools connected to your email, calendar, documents and data, set up and tested.</p>
+        </div>
+        <div class="four-item">
+          <h4>A team that uses them</h4>
+          <p>Hands on training so your people keep the tools running after we step back.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="display">How the work goes</h2>
+      <ol class="steps">
+        <li>We watch how the work gets done today and list the tasks that repeat.</li>
+        <li>We set up the tools on a few of those tasks and track the hours saved.</li>
+        <li>We train your team and move on to the next set of tasks.</li>
+      </ol>
+    </section>
+
+    <div class="cta">
+      <h2 class="display" style="margin-bottom:10px">Buried in busy work?</h2>
+      <p>Tell us which tasks eat your week.</p>
+      <a href="/project" class="btn">Let's work together</a>
+      <a href="/#services" class="btn btn-secondary">Back to services</a>
+    </div>
+  </main>
+
+  <footer class="jn-foot" style="border-top:1px solid #E2E8F0">
+<style>.jn-foot a{color:inherit;text-decoration:none}.jn-foot a:hover{opacity:.7}</style>
+<div style="max-width:64rem;margin:0 auto;padding:2rem 1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;font-size:.875rem;color:#64748B">
+<div><div class="display" style="font-size:1.125rem;color:#1A1A1A">JUNTO NOVA</div><div style="font-size:.75rem;margin-top:.25rem">Junto Nova LLC · Dallas, TX</div></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.25rem">
+<a href="mailto:info@juntonova.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+<a href="https://x.com/JuntoNov" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+<a href="https://juntonova.substack.com" target="_blank" rel="noopener" aria-label="Substack"><i class="fa-solid fa-bookmark"></i></a>
+<a href="ventures.html">Ventures</a>
+<a href="involved.html">Get Involved</a>
+<a href="privacy.html">Privacy</a>
+<span>© 2026</span>
+</div></div></footer>
+</body>
+</html>
