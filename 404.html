@@ -4,7 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Page not found | Junto Nova</title>
+<meta name="description" content="That page is not on the Junto Nova site.">
 <meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Junto Nova">
+<meta property="og:title" content="Page not found | Junto Nova">
+<meta property="og:description" content="That page is not on the Junto Nova site.">
+<meta property="og:url" content="https://juntonova.com/">
+<meta property="og:image" content="https://juntonova.com/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Junto Nova. A stake in the dream.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Page not found | Junto Nova">
+<meta name="twitter:description" content="That page is not on the Junto Nova site.">
+<meta name="twitter:image" content="https://juntonova.com/og-default.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,13 +42,16 @@ p{font-size:1.125rem;max-width:30rem;opacity:.9;margin-bottom:2.25rem}
 .btn-ghost{background:transparent;color:var(--paper)}
 .btn-ghost:hover{background:rgba(240,230,211,.12)}
 .btn:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.jn-skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#F0E6D3;color:#1A1A1A;padding:.75rem 1rem;border-radius:.5rem;font:500 .875rem/1 Inter,system-ui,sans-serif;text-decoration:none}
+.jn-skip:focus{left:.75rem;top:.75rem;outline:2px solid #F0E6D3;outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.btn{transition:background-color .15s ease}}
 </style>
 <script>/* trailing slash: send /page/ to /page */(function(){var p=location.pathname;if(p.length>1&&p.slice(-1)==="/"){location.replace(p.replace(/\/+$/,"")+location.search+location.hash)}})();</script>
 </head>
 <body>
+<a class="jn-skip" href="#main">Skip to main content</a>
 <div style="background:#1A1A1A;color:#fff;font-size:11px;letter-spacing:.08em;text-align:center;padding:6px 12px">STAGING</div>
-<main>
+<main id="main">
 <img class="mark" src="/jn-mark-paper.png" alt="Junto Nova" width="88" height="101">
 <div class="eyebrow">Error 404</div>
 <h1>We can't find that page.</h1>
